@@ -29,11 +29,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.10", "3.13"]
+        python: ["3.10", "3.14"]
         resolution: ["highest", "lowest-direct"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Resolve dependencies
         run: |
           uv pip compile setup.py --python-version ${{ matrix.python }} \
@@ -82,7 +82,7 @@ jobs:
           exit "$rc"
       - name: Keep findings for the report
         if: failure() && hashFiles('findings.md') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: findings-py${{ matrix.python }}-${{ matrix.resolution }}
           path: findings.md
@@ -99,7 +99,7 @@ jobs:
       - name: Collect findings
         # No artifact means every failure was operational, not a vulnerability.
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: findings-*
           path: findings
